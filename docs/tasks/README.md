@@ -56,4 +56,5 @@ Thư viện làm trước luồng tạo phiên vì trình sửa hồ sơ (kỹ n
 
 - Mã task: `UI-x.y` / `BE-x.y`. Mỗi task có **Xong khi** (tiêu chí nghiệm thu) và **Cần** (phụ thuộc).
 - Đánh dấu `[x]` khi xong. Task đổi phạm vi thì sửa luôn ở đây, không để file lệch với thực tế.
+- Task mới hoặc đổi phạm vi: gắn vào chức năng trong `docs/features.yaml` rồi chạy `make progress-check` (xem `CLAUDE.md` mục "Bản đồ chức năng"). Tick tiến độ chỉ ở `backend.md` và `ui.md`.
 - Mỗi trang đủ 4 trạng thái: đang tải, trống, lỗi, có dữ liệu (`ui-pages.md` mục 2). Không tính là xong nếu thiếu.
