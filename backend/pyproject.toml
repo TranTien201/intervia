@@ -10,6 +10,7 @@ dependencies = [
     "argon2-cffi>=25.1.0",
     "fastapi>=0.143.0",
     "llama-cloud>=2.18.0",
+    "openai>=3.74.1",
     "pydantic>=2",
     "pydantic-settings>=2.15.0",
     "pymongo>=4.13",
@@ -39,7 +40,10 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
 testpaths = ["tests"]
-markers = ["llamacloud: calls the real LlamaCloud API (costs credits; RUN_LLAMACLOUD_TESTS=1)"]
+markers = [
+    "llamacloud: calls the real LlamaCloud API (costs credits; RUN_LLAMACLOUD_TESTS=1)",
+    "llm_live: calls a real LLM API (costs money; RUN_LLM_LIVE_TESTS=1 and OPENAI_API_KEY)",
+]
 
 [tool.ruff]
 line-length = 100

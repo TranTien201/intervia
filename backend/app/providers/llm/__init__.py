@@ -11,14 +11,19 @@ def create_llm_registry(config: LlmConfig, env: Mapping[str, str]) -> dict[str, 
     """Endpoint name → provider. `env` holds the keys the endpoints name (already checked by
     `load_llm_config`)."""
     return {
-        name: _create(name, endpoint, env) for name, endpoint in config.used_endpoints().items()
+        name: create_provider(name, endpoint, env)
+        for name, endpoint in config.used_endpoints().items()
     }
 
 
-def _create(name: str, endpoint: EndpointConfig, env: Mapping[str, str]) -> LlmProvider:
+def create_provider(name: str, endpoint: EndpointConfig, env: Mapping[str, str]) -> LlmProvider:
     if endpoint.kind == "fake":
         from app.providers.llm.fake import FakeLlm
 
         return FakeLlm()
-    # openai_compat: BE-3.4, gemini: BE-3.7.
+    if endpoint.kind == "openai_compat":
+        from app.providers.llm.openai_compat import OpenAICompat
+
+        return OpenAICompat(endpoint, env)
+    # gemini: BE-3.7.
     raise LlmConfigError(f"endpoints.{name}: kind {endpoint.kind!r} has no adapter yet")

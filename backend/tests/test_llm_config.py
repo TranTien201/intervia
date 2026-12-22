@@ -129,10 +129,7 @@ def test_unused_endpoint_needs_no_key(tmp_path):
 
 
 def test_endpoint_kind_without_adapter_is_refused(tmp_path):
-    text = (
-        "endpoints: {openai: {kind: openai_compat, api_key_env: K}}\n"
-        "default: {endpoint: openai, model: m}"
-    )
+    text = "endpoints: {g: {kind: gemini, api_key_env: K}}\ndefault: {endpoint: g, model: m}"
     config = load(tmp_path, text, {"K": "k"})
     with pytest.raises(LlmConfigError, match="no adapter yet"):
         create_llm_registry(config, {"K": "k"})

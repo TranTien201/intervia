@@ -2,8 +2,8 @@
 # Copy to llm.yaml (git-ignored) and adjust. No llm.yaml: every role uses the fake provider
 # (refused when APP_ENV=prod). Keys never go here: `api_key_env` names the variable in .env.
 #
-# Adapters available today: fake. openai_compat comes with BE-3.4, gemini with BE-3.7; an
-# endpoint of those kinds only works once its adapter exists.
+# Adapters available today: fake, openai_compat. gemini comes with BE-3.7; an endpoint of
+# that kind only works once its adapter exists.
 
 endpoints:
   fake:
